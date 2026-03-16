@@ -5,6 +5,7 @@ from typing import Any
 from mbot.bot.action_kit import SlackActionKit
 
 from mbot.bot.bot import Bot, build_default_features
+from mbot.utils.slack import strip_formatting
 import slack_sdk
 
 logger = logging.getLogger()
@@ -26,7 +27,7 @@ def _handle_slack_event(event: dict[str, Any]) -> None:
                 build_default_features(),
                 SlackActionKit(_get_slack_client(), event["channel"], event["ts"]),
             )
-            bot.process_message(event["text"])
+            bot.process_message(strip_formatting(event["text"]))
         case _:
             raise RuntimeError(f"Invalid event type {event_type}")
 
