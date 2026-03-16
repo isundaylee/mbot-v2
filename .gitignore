@@ -3,3 +3,4 @@ dist/packages.zip
 dist/mbot.zip
 dist/mbot_backend.zip
 env
+.claude/settings.local.json
