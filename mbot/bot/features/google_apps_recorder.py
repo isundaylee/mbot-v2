@@ -38,27 +38,30 @@ class GoogleAppsRecorderFeature(BaseFeature):
             # If num_fields is None, treat everything after the first token as a single field
             if num_fields is None:
                 if len(tokens) < 2:
+                    action_kit.react_failure()
                     action_kit.send_message_to_owner(
                         f"Not enough fields given for a {name}."
                     )
                     return True
-                
+
                 # Join all tokens after the first one as a single string
                 values = [" ".join(tokens[1:])]
             else:
                 if len(tokens) < num_fields + 1:
+                    action_kit.react_failure()
                     action_kit.send_message_to_owner(
                         f"Not enough fields given for a {name}."
                     )
                     return True
-                
+
                 values = tokens[1:]
 
-            action_kit.send_message_to_owner(f"Saving the {name}...")
+            action_kit.react_in_progress()
             try:
                 self.google_apps.record(item, values)
-                action_kit.send_message_to_owner(f"Successfully saved the {name}!")
+                action_kit.react_success()
             except Exception as e:
+                action_kit.react_failure()
                 action_kit.send_message_to_owner(f"Error while saving the {name}: {e}")
 
             return True
