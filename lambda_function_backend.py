@@ -5,6 +5,7 @@ from typing import Any
 from mbot.bot.action_kit import SlackActionKit
 
 from mbot.bot.bot import Bot, build_default_features
+from mbot.bot.features.things import ThingsFeature
 from mbot.utils.slack import strip_formatting
 import slack_sdk
 
@@ -24,7 +25,7 @@ def _handle_slack_event(event: dict[str, Any]) -> None:
                 return
 
             bot = Bot(
-                build_default_features(),
+                [ThingsFeature(), *build_default_features()],
                 SlackActionKit(_get_slack_client(), event["channel"], event["ts"]),
             )
             bot.process_message(strip_formatting(event["text"]))

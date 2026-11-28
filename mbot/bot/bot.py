@@ -1,9 +1,7 @@
 import os
 from mbot.bot.action_kit import BaseActionKit
-from mbot.bot.features.google_apps_recorder import (
-    BaseFeature,
-    GoogleAppsRecorderFeature,
-)
+from mbot.bot.features.base import BaseFeature
+from mbot.bot.features.google_apps_recorder import GoogleAppsRecorderFeature
 from mbot.utils.google_apps import GoogleApps
 from mbot.utils.messenger import MessengerClient
 
